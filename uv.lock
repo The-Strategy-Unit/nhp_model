@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12, <3.14"
 resolution-markers = [
     "python_full_version >= '3.13' and sys_platform == 'win32'",
@@ -663,7 +663,7 @@ wheels = [
 
 [[package]]
 name = "metalog-jax"
-version = "3.0.2"
+version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "chex" },
@@ -671,9 +671,9 @@ dependencies = [
     { name = "jax" },
     { name = "plotly" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/d5/6c78b6f70b45ec177e11740d4572d453c4231849e9642dbfc8dc10ed12a4/metalog_jax-3.0.2.tar.gz", hash = "sha256:4c68d0241e711bc565e526f37f1d62b0639b09c324fd62e47a185aa474665600", size = 144665, upload-time = "2026-12-03T00:45:00.989Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/17/a7437b557d762205437e66c3ebad59764259940240721de5b0d6e1c75971/metalog_jax-2.2.0.tar.gz", hash = "sha256:c32085fe29b216dcdbc35e6897ae4fbe8ec3a54e2a4b164c92c1ad497a10cf2e", size = 118553, upload-time = "2026-10-22T04:40:48.423Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/f0/c79d653380e2ac8912137b85d06f5ee034a087755a6bdc30c6e9cac9d36e/metalog_jax-3.0.2-py3-none-any.whl", hash = "sha256:5048e34c80d344ff73d96f0119d519ca27aa342c206ce4582c753694ca8a1859", size = 122455, upload-time = "2026-12-03T00:44:59.615Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/7f/8395353cd34161b0d128c683cc0277a00c77e5ea5f925047ac6054fde50f/metalog_jax-2.2.0-py3-none-any.whl", hash = "sha256:1c8e5819cccf5d87b0793b77d1dc4f047a39f30536f598536f15c53c6c660f93", size = 103849, upload-time = "2026-10-22T04:40:46.837Z" },
 ]
 
 [[package]]
@@ -1038,7 +1038,7 @@ requires-dist = [
     { name = "azure-storage-file-datalake", specifier = ">=12.25.0" },
     { name = "importlib-resources", specifier = ">=7.1.0" },
     { name = "jsonschema", specifier = ">=4.23.0" },
-    { name = "metalog-jax", specifier = ">=1.0.2" },
+    { name = "metalog-jax", specifier = "==2.2.0" },
     { name = "numpy", specifier = ">=2.5.0" },
     { name = "pandas", specifier = ">=3.0.3" },
     { name = "pyarrow", specifier = ">=24.0.0" },

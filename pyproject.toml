@@ -18,7 +18,7 @@ dependencies = [
     "azure-storage-file-datalake>=12.25.0",
     "importlib-resources>=7.1.0",
     "jsonschema>=4.23.0",
-    "metalog-jax>=1.0.2",
+    "metalog-jax==2.2.0",
     "numpy>=2.5.0",
     "pandas>=3.0.3",
     "pyarrow>=24.0.0",
