@@ -1,0 +1,2533 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://the-strategy-unit.github.io/nhp_model/v6.2/params-schema.json",
+    "type": "object",
+    "title": "NHP model parameters",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "scenario": {
+            "type": "string"
+        },
+        "dataset": {
+            "type": "string"
+        },
+        "seed": {
+            "type": "integer"
+        },
+        "model_runs": {
+            "type": "integer"
+        },
+        "start_year": {
+            "type": "integer",
+            "enum": [
+                2023,
+                2024
+            ]
+        },
+        "end_year": {
+            "type": "integer",
+            "minimum": 2025,
+            "maximum": 2047
+        },
+        "app_version": {
+            "type": "string",
+            "pattern": "^(v\\d+\\.\\d+|dev|pr-\\d+)$"
+        },
+        "create_datetime": {
+            "type": "string"
+        },
+        "demographic_adjustment": {
+            "type": "object",
+            "properties": {
+                "variant": {
+                    "type": "string"
+                },
+                "population": {
+                    "type": "object",
+                    "properties": {
+                        "baseline": {
+                            "$ref": "#/$defs/demographics_population"
+                        },
+                        "horizon": {
+                            "$ref": "#/$defs/demographics_population"
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "baseline",
+                        "horizon"
+                    ]
+                },
+                "births": {
+                    "type": "object",
+                    "properties": {
+                        "baseline": {
+                            "$ref": "#/$defs/demographics_births"
+                        },
+                        "horizon": {
+                            "$ref": "#/$defs/demographics_births"
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "baseline",
+                        "horizon"
+                    ]
+                }
+            },
+            "required": [
+                "variant",
+                "population",
+                "births"
+            ],
+            "additionalProperties": false
+        },
+        "health_status_adjustment": {
+            "type": "boolean"
+        },
+        "expat": {
+            "$ref": "#/$defs/expat"
+        },
+        "repat_local": {
+            "$ref": "#/$defs/repat"
+        },
+        "repat_nonlocal": {
+            "$ref": "#/$defs/repat"
+        },
+        "baseline_adjustment": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "elective": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        },
+                        "non-elective": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        },
+                        "maternity": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "op": {
+                    "type": "object",
+                    "properties": {
+                        "first": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        },
+                        "followup": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        },
+                        "procedure": {
+                            "$ref": "#/$defs/tretspef_groups_0-5"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "aae": {
+                    "type": "object",
+                    "properties": {
+                        "ambulance": {
+                            "type": "object",
+                            "properties": {
+                                "Other": {
+                                    "$ref": "#/$defs/value_0-5"
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "walk-in": {
+                            "type": "object",
+                            "properties": {
+                                "Other": {
+                                    "$ref": "#/$defs/value_0-5"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "ip",
+                "op",
+                "aae"
+            ]
+        },
+        "waiting_list_adjustment": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "$ref": "#/$defs/tretspef_groups_0-5"
+                },
+                "op": {
+                    "type": "object",
+                    "$ref": "#/$defs/tretspef_groups_0-5"
+                }
+            },
+            "required": [
+                "ip",
+                "op"
+            ]
+        },
+        "non-demographic_adjustment": {
+            "type": "object",
+            "properties": {
+                "variant": {
+                    "type": "string"
+                },
+                "value-type": {
+                    "type": "string"
+                },
+                "values": {
+                    "$ref": "#/$defs/ndg"
+                }
+            },
+            "required": [
+                "variant",
+                "value-type",
+                "values"
+            ],
+            "additionalProperties": false
+        },
+        "inequalities": {
+            "type": "object",
+            "properties": {
+                "level_up": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{4}$"
+                    }
+                },
+                "zero_sum": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{4}$"
+                    }
+                },
+                "level_down": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{4}$"
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
+        "activity_avoidance": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "alcohol_partially_attributable_acute": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "alcohol_partially_attributable_chronic": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "alcohol_wholly_attributable": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "ambulatory_care_conditions_acute": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "ambulatory_care_conditions_chronic": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "ambulatory_care_conditions_vaccine_preventable": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "cancelled_operations": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "eol_care_2_days": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "eol_care_3_to_14_days": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_ent": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_general_surgery": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_gi_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_msk": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_vascular_varicose_veins": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "evidence_based_interventions_urology": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "falls_related_admissions": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "frail_elderly_high": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "frail_elderly_intermediate": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "intentional_self_harm": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medically_unexplained_related_admissions": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medicines_related_admissions_explicit": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medicines_related_admissions_implicit_anti-diabetics": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medicines_related_admissions_implicit_benzodiasepines": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medicines_related_admissions_implicit_diurectics": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "medicines_related_admissions_implicit_nsaids": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "obesity_related_admissions": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "raid_ae": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "readmission_within_28_days": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "smoking": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "virtual_wards_activity_avoidance_ari": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "virtual_wards_activity_avoidance_heart_failure": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "zero_los_no_procedure_adult": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "zero_los_no_procedure_child": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "op": {
+                    "type": "object",
+                    "properties": {
+                        "consultant_to_consultant_reduction_adult_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "consultant_to_consultant_reduction_adult_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "consultant_to_consultant_reduction_child_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "consultant_to_consultant_reduction_child_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "followup_reduction_adult_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "followup_reduction_adult_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "followup_reduction_child_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "followup_reduction_child_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "gp_referred_first_attendance_reduction_adult_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "gp_referred_first_attendance_reduction_adult_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "gp_referred_first_attendance_reduction_child_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "gp_referred_first_attendance_reduction_child_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "aae": {
+                    "type": "object",
+                    "properties": {
+                        "frequent_attenders_adult_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "frequent_attenders_adult_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "frequent_attenders_child_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "frequent_attenders_child_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "left_before_seen_adult_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "left_before_seen_adult_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "left_before_seen_child_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "left_before_seen_child_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "low_cost_discharged_adult_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "low_cost_discharged_adult_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "low_cost_discharged_child_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "low_cost_discharged_child_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "discharged_no_treatment_adult_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "discharged_no_treatment_adult_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "discharged_no_treatment_child_ambulance": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "discharged_no_treatment_child_walk-in": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        },
+        "efficiencies": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "same_day_emergency_care_low": {
+                            "$ref": "#/$defs/mitigator_withType_sdec"
+                        },
+                        "same_day_emergency_care_moderate": {
+                            "$ref": "#/$defs/mitigator_withType_sdec"
+                        },
+                        "same_day_emergency_care_high": {
+                            "$ref": "#/$defs/mitigator_withType_sdec"
+                        },
+                        "same_day_emergency_care_very_high": {
+                            "$ref": "#/$defs/mitigator_withType_sdec"
+                        },
+                        "emergency_elderly": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_bladder": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_breast": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_colectomy": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_hip": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_hysterectomy": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_knee": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_prostate": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "enhanced_recovery_rectum": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "excess_beddays_elective": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "excess_beddays_emergency": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "pre-op_los_1-day": {
+                            "$ref": "#/$defs/mitigator_withType_PreOp"
+                        },
+                        "pre-op_los_2-day": {
+                            "$ref": "#/$defs/mitigator_withType_PreOp"
+                        },
+                        "raid_ip": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "stroke_early_supported_discharge": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "day_procedures_occasionally_dc": {
+                            "$ref": "#/$defs/mitigator_withType_dayProcedures"
+                        },
+                        "day_procedures_occasionally_op": {
+                            "$ref": "#/$defs/mitigator_withType_dayProcedures"
+                        },
+                        "day_procedures_usually_dc": {
+                            "$ref": "#/$defs/mitigator_withType_dayProcedures"
+                        },
+                        "day_procedures_usually_op": {
+                            "$ref": "#/$defs/mitigator_withType_dayProcedures"
+                        },
+                        "general_los_reduction_emergency": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "general_los_reduction_elective": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "virtual_wards_efficiencies_ari": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        },
+                        "virtual_wards_efficiencies_heart_failure": {
+                            "$ref": "#/$defs/mitigator_withType_all"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "op": {
+                    "type": "object",
+                    "properties": {
+                        "convert_to_tele_adult_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "convert_to_tele_adult_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "convert_to_tele_child_surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        },
+                        "convert_to_tele_child_non-surgical": {
+                            "$ref": "#/$defs/mitigator_intervalOnly"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "ip",
+                "op"
+            ],
+            "additionalProperties": false
+        },
+        "reasons": {
+            "type": "object"
+        }
+    },
+    "$defs": {
+        "demographics_population": {
+            "type": "object",
+            "properties": {
+                "1": {
+                    "$ref": "#/$defs/demographics_age_0-90"
+                },
+                "2": {
+                    "$ref": "#/$defs/demographics_age_0-90"
+                }
+            },
+            "additionalProperties": false
+        },
+        "demographics_births": {
+            "type": "object",
+            "properties": {
+                "2": {
+                    "$ref": "#/$defs/demographics_age_15-44"
+                }
+            },
+            "additionalProperties": false
+        },
+        "demographics_age_0-90": {
+            "type": "object",
+            "patternProperties": {
+                "^(?:[0-9]|[1-8][0-9]|90)$": {
+                    "type": "number"
+                }
+            },
+            "additionalProperties": false
+        },
+        "demographics_age_15-44": {
+            "type": "object",
+            "patternProperties": {
+                "^(?:1[5-9]|[23][0-9]|4[0-4])$": {
+                    "type": "number"
+                }
+            },
+            "additionalProperties": false
+        },
+        "expat": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "elective": {
+                            "$ref": "#/$defs/tretspef_groups_0-1"
+                        },
+                        "non-elective": {
+                            "$ref": "#/$defs/tretspef_groups_0-1"
+                        },
+                        "maternity": {
+                            "$ref": "#/$defs/tretspef_groups_0-1"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "op": {
+                    "$ref": "#/$defs/tretspef_groups_0-1"
+                },
+                "aae": {
+                    "type": "object",
+                    "properties": {
+                        "ambulance": {
+                            "$ref": "#/$defs/confidence_interval_0-1"
+                        },
+                        "walk-in": {
+                            "$ref": "#/$defs/confidence_interval_0-1"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "additionalProperties": false
+            }
+        },
+        "repat": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "elective": {
+                            "$ref": "#/$defs/tretspef_groups_1-5"
+                        },
+                        "non-elective": {
+                            "$ref": "#/$defs/tretspef_groups_1-5"
+                        },
+                        "maternity": {
+                            "$ref": "#/$defs/tretspef_groups_1-5"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "op": {
+                    "$ref": "#/$defs/tretspef_groups_1-5"
+                },
+                "aae": {
+                    "type": "object",
+                    "properties": {
+                        "ambulance": {
+                            "$ref": "#/$defs/confidence_interval_1-5"
+                        },
+                        "walk-in": {
+                            "$ref": "#/$defs/confidence_interval_1-5"
+                        }
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "tretspef_groups_0-5": {
+            "type": "object",
+            "properties": {
+                "100": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "101": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "102": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "103": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "104": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "105": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "106": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "107": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "108": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "109": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "110": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "111": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "113": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "115": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "120": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "130": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "140": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "141": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "143": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "144": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "145": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "150": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "160": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "161": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "170": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "172": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "173": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "174": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "191": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "142": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "171": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "211": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "212": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "213": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "214": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "215": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "216": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "217": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "218": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "219": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "220": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "221": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "222": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "223": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "230": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "240": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "241": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "242": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "250": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "251": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "252": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "253": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "254": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "255": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "256": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "257": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "258": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "259": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "260": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "261": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "262": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "263": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "264": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "270": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "280": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "290": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "291": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "321": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "421": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "180": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "190": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "192": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "200": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "300": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "301": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "302": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "303": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "304": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "305": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "306": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "307": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "308": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "309": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "310": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "311": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "313": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "314": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "315": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "316": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "317": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "318": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "319": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "320": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "322": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "323": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "324": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "325": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "326": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "327": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "328": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "329": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "330": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "331": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "333": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "335": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "340": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "341": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "342": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "343": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "344": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "345": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "346": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "347": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "348": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "350": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "352": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "360": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "361": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "370": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "371": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "400": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "401": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "410": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "420": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "422": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "424": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "430": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "431": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "450": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "451": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "460": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "461": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "501": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "502": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "503": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "504": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "505": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "560": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "656": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "700": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "710": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "711": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "712": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "713": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "715": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "720": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "721": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "722": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "723": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "724": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "725": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "726": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "727": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "730": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "800": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "811": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "812": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "822": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "834": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "650": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "651": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "652": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "653": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "654": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "655": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "657": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "658": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "659": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "660": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "661": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "662": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "663": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "670": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "673": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "675": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "677": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "840": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "920": {
+                    "$ref": "#/$defs/value_0-5"
+                },
+                "Other": {
+                    "$ref": "#/$defs/value_0-5"
+                }
+            },
+            "additionalProperties": false
+        },
+        "tretspef_groups_0-1": {
+            "type": "object",
+            "properties": {
+                "100": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "101": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "102": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "103": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "104": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "105": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "106": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "107": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "108": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "109": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "110": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "111": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "113": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "115": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "120": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "130": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "140": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "141": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "143": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "144": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "145": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "150": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "160": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "161": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "170": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "172": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "173": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "174": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "191": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "142": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "171": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "211": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "212": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "213": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "214": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "215": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "216": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "217": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "218": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "219": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "220": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "221": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "222": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "223": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "230": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "240": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "241": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "242": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "250": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "251": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "252": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "253": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "254": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "255": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "256": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "257": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "258": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "259": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "260": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "261": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "262": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "263": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "264": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "270": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "280": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "290": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "291": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "321": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "421": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "180": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "190": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "192": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "200": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "300": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "301": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "302": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "303": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "304": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "305": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "306": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "307": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "308": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "309": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "310": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "311": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "313": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "314": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "315": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "316": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "317": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "318": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "319": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "320": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "322": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "323": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "324": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "325": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "326": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "327": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "328": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "329": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "330": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "331": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "333": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "335": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "340": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "341": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "342": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "343": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "344": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "345": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "346": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "347": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "348": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "350": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "352": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "360": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "361": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "370": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "371": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "400": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "401": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "410": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "420": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "422": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "424": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "430": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "431": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "450": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "451": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "460": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "461": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "501": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "502": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "503": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "504": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "505": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "560": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "656": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "700": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "710": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "711": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "712": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "713": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "715": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "720": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "721": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "722": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "723": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "724": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "725": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "726": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "727": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "730": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "800": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "811": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "812": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "822": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "834": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "650": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "651": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "652": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "653": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "654": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "655": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "657": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "658": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "659": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "660": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "661": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "662": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "663": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "670": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "673": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "675": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "677": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "840": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "920": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                },
+                "Other": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                }
+            },
+            "additionalProperties": false
+        },
+        "tretspef_groups_1-5": {
+            "type": "object",
+            "properties": {
+                "100": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "101": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "102": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "103": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "104": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "105": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "106": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "107": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "108": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "109": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "110": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "111": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "113": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "115": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "120": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "130": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "140": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "141": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "143": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "144": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "145": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "150": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "160": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "161": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "170": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "172": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "173": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "174": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "191": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "142": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "171": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "211": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "212": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "213": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "214": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "215": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "216": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "217": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "218": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "219": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "220": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "221": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "222": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "223": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "230": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "240": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "241": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "242": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "250": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "251": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "252": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "253": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "254": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "255": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "256": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "257": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "258": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "259": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "260": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "261": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "262": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "263": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "264": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "270": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "280": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "290": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "291": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "321": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "421": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "180": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "190": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "192": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "200": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "300": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "301": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "302": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "303": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "304": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "305": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "306": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "307": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "308": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "309": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "310": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "311": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "313": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "314": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "315": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "316": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "317": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "318": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "319": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "320": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "322": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "323": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "324": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "325": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "326": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "327": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "328": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "329": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "330": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "331": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "333": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "335": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "340": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "341": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "342": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "343": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "344": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "345": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "346": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "347": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "348": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "350": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "352": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "360": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "361": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "370": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "371": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "400": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "401": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "410": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "420": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "422": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "424": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "430": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "431": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "450": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "451": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "460": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "461": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "501": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "502": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "503": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "504": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "505": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "560": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "656": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "700": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "710": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "711": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "712": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "713": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "715": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "720": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "721": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "722": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "723": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "724": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "725": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "726": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "727": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "730": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "800": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "811": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "812": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "822": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "834": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "650": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "651": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "652": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "653": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "654": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "655": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "657": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "658": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "659": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "660": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "661": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "662": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "663": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "670": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "673": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "675": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "677": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "840": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "920": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                },
+                "Other": {
+                    "$ref": "#/$defs/confidence_interval_1-5"
+                }
+            },
+            "additionalProperties": false
+        },
+        "ndg": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "object",
+                    "properties": {
+                        "elective": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        },
+                        "non-elective": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        },
+                        "maternity": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        }
+                    },
+                    "required": [
+                        "elective",
+                        "non-elective",
+                        "maternity"
+                    ],
+                    "additionalProperties": false
+                },
+                "op": {
+                    "type": "object",
+                    "properties": {
+                        "first": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        },
+                        "followup": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        },
+                        "procedure": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        }
+                    },
+                    "required": [
+                        "first",
+                        "followup",
+                        "procedure"
+                    ],
+                    "additionalProperties": false
+                },
+                "aae": {
+                    "type": "object",
+                    "properties": {
+                        "ambulance": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        },
+                        "walk-in": {
+                            "$ref": "#/$defs/confidence_interval_0-5"
+                        }
+                    },
+                    "required": [
+                        "ambulance",
+                        "walk-in"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "ip",
+                "op",
+                "aae"
+            ],
+            "additionalProperties": false
+        },
+        "confidence_interval_0-1": {
+            "type": "array",
+            "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "confidence_interval_0-5": {
+            "type": "array",
+            "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "confidence_interval_1-5": {
+            "type": "array",
+            "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "value_0-5": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+        "value_0-1": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+        },
+        "value_gt0-1": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+        },
+        "value_1-5": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+        },
+        "mitigator_intervalOnly": {
+            "type": "object",
+            "properties": {
+                "interval": {
+                    "$ref": "#/$defs/confidence_interval_0-1"
+                }
+            },
+            "required": [
+                "interval"
+            ]
+        },
+        "mitigator_withType_sdec": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/mitigator_intervalOnly"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "const": "sdec"
+                        }
+                    }
+                }
+            ],
+            "required": [
+                "type",
+                "interval"
+            ]
+        },
+        "mitigator_withType_all": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/mitigator_intervalOnly"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "const": "all"
+                        }
+                    }
+                }
+            ],
+            "required": [
+                "type",
+                "interval"
+            ]
+        },
+        "mitigator_withType_dayProcedures": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/mitigator_intervalOnly"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "pattern": "^day_procedures_\\w*"
+                        }
+                    }
+                }
+            ],
+            "required": [
+                "type",
+                "interval"
+            ]
+        },
+        "mitigator_withType_PreOp": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/mitigator_intervalOnly"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "const": "pre-op"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "pre-op_days": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 2
+                        }
+                    },
+                    "required": [
+                        "pre-op_days"
+                    ]
+                }
+            ],
+            "required": [
+                "type",
+                "interval",
+                "pre-op_days"
+            ]
+        }
+    },
+    "required": [
+        "scenario",
+        "dataset",
+        "seed",
+        "model_runs",
+        "start_year",
+        "end_year",
+        "app_version",
+        "demographic_adjustment",
+        "health_status_adjustment",
+        "expat",
+        "repat_local",
+        "repat_nonlocal",
+        "inequalities",
+        "baseline_adjustment",
+        "waiting_list_adjustment",
+        "non-demographic_adjustment",
+        "activity_avoidance",
+        "efficiencies"
+    ]
+}
