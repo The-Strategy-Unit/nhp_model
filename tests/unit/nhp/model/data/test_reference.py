@@ -4,6 +4,7 @@ from unittest.mock import call
 
 import numpy as np
 import pytest
+from metalog_jax.feasibility import TermOrder
 
 from nhp.model.data import reference
 
@@ -88,8 +89,18 @@ def test_hsa_metalog_parameters(mocker):
     )
 
     assert m_metalog_params.call_args_list[0] == call(
-        boundedness=4, method=1, lower_bound=0.0, upper_bound=100.0, num_terms=9
+        boundedness=4,
+        method=1,
+        lower_bound=0.0,
+        upper_bound=100.0,
+        num_terms=9,
+        term_order=TermOrder.KEELIN_2016,
     )
     assert m_metalog_params.call_args_list[1] == call(
-        boundedness=4, method=1, lower_bound=0.0, upper_bound=100.0, num_terms=9
+        boundedness=4,
+        method=1,
+        lower_bound=0.0,
+        upper_bound=100.0,
+        num_terms=9,
+        term_order=TermOrder.KEELIN_2016,
     )

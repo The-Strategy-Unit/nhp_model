@@ -11,6 +11,7 @@ import pathlib
 import numpy as np
 import pandas as pd
 from metalog_jax.base import MetalogParameters
+from metalog_jax.feasibility import TermOrder
 from metalog_jax.metalog import Metalog
 
 
@@ -61,7 +62,7 @@ def hsa_metalog_parameters(target_year: int) -> dict[int, Metalog]:
         sex_to_int = {"m": 1, "f": 2}
         return {
             sex_to_int[k]: Metalog(
-                MetalogParameters(**v["metalog_params"]),
+                MetalogParameters(**v["metalog_params"], term_order=TermOrder.KEELIN_2016),
                 np.array(v["a"]),
             )
             for k, v in json.load(f)[str(target_year)].items()
