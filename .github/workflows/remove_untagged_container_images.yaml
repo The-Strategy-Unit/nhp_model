@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: "0 1 * * *" # runs at 01:00 UTC every day
 
+permissions: {}
+
 jobs:
   remove-untagged-images:
     runs-on: ubuntu-latest

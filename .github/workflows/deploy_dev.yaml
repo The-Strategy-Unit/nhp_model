@@ -6,9 +6,15 @@ on:
 
 name: Deploy Dev
 
+permissions:
+  contents: read
+
 jobs:
   deploy-ghcr-dev:
     uses: ./.github/workflows/build_container.yaml
+    permissions:
+      contents: read
+      packages: write
     with:
       docker-tag: ghcr.io/the-strategy-unit/nhp_model:dev
       app-version: dev
@@ -17,6 +23,8 @@ jobs:
 
   deploy-dev-schema:
     uses: ./.github/workflows/build_schema.yaml
+    permissions:
+      contents: write
     with:
       schema-tag: dev
     secrets: inherit
