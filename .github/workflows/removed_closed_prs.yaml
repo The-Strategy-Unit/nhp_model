@@ -4,6 +4,9 @@ on:
   pull_request:
     types:
       - closed
+
+permissions: {}
+
 jobs:
   remove-pr-image:
     runs-on: ubuntu-latest

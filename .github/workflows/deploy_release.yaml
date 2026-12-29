@@ -5,9 +5,13 @@ on:
 
 name: Deploy Production
 
+permissions:
+  contents: read
+
 jobs:
   set-tag:
     runs-on: ubuntu-latest
+    permissions: {}
     outputs:
       tag: ${{ steps.create-tag.outputs.TAG }}
 
@@ -21,6 +25,9 @@ jobs:
   deploy-ghcr-production:
     needs: [set-tag]
     uses: ./.github/workflows/build_container.yaml
+    permissions:
+      contents: read
+      packages: write
     with:
       docker-tag: ghcr.io/the-strategy-unit/nhp_model:${{ needs.set-tag.outputs.tag }},ghcr.io/the-strategy-unit/nhp_model:latest
       app-version: ${{ github.ref_name }}
@@ -31,5 +38,7 @@ jobs:
     needs: [set-tag]
 
     uses: ./.github/workflows/build_schema.yaml
+    permissions:
+      contents: write
     with:
       schema-tag: ${{ needs.set-tag.outputs.tag }}
